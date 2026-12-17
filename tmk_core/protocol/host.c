@@ -19,6 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "keyboard.h"
 #include "keycode.h"
 #include "action.h"
+#include <string.h>
 #include "host.h"
 #include "util.h"
 #include "debug.h"
@@ -303,6 +304,11 @@ void host_joystick_send(joystick_t *joystick) {
             },
 #    endif
     };
+
+#    if JOYSTICK_BUTTON_COUNT > 32
+    // the initializer above only copies the first 32 buttons
+    memcpy(report.buttons, joystick->buttons, sizeof(report.buttons));
+#    endif
 
     send_joystick(&report);
 }
